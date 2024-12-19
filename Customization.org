@@ -5,21 +5,32 @@ Here is a list of custom variables you can use:
 ** =consult-gh-tempdir=
 This is where temporary files are saved. By default, this is set to your system temporary directory (=temporary-file-directory= variable in Emacs). =consult-gh= uses this folder to store temporary files (such as files you are previewing).
 
-** =consult-gh--repo-maxnum=
+** =consult-gh-temp-tempdir-time-format=
+Format string for making the temporary directory
+
+** =consult-gh-temp-tempdir-cache= 300
+The time (in seconds) for caching the temporary directory.
+
+** =consult-gh-repo-maxnum=
 This is the limit passed to =gh= as =--limit= argument to =gh repo list= or =gh search repos= commands and defines the number of repos shown when listing or searching repos. By default, it is set to 30 following the default values of =gh= itself, but it can be customized by the user to see more or fewer results.
 
 Note that, this is a global setting, but since the update to v2, the user can add additional command line arguments in the minibuffer, and therefore adding the command line argument (e.g. =-- -L 100=) in the minibuffer will dynamically override this setting. See [[id:0AAC346E-481A-48AB-B7DA-1569EBA4A145][Features and Demos]] for screenshots and examples.
 
-** =consult-gh--issue-maxnum=
+** =consult-gh-issue-maxnum=
 This is the limit passed to =gh= as =--limit= argument to =gh issue list= or =gh search issues= commands and defines the number of issues shown when listing or searching for issues. By default, it is set to 30 following the default values of =gh= itself, but it can be customized by the user to see more or fewer results.
 
 Similar to consult-gh--repo-maxnum, this can be overridden by passing command line arguments directly in the minibuffer (e.g. adding =-- -L 100= in the minibuffer entry).
 
-** =consult-gh--pr-maxnum=
+** =consult-gh-pr-maxnum=
 Similar to consult-gh--issue-maxnum but for pull requests.
 
-** =consult-gh--code-maxnum=
+** =consult-gh-code-maxnum=
 Similar to maxnum variables above but for codes (for example search results for code i.e. =gh search code=).
+
+** =consult-gh-comments-maxnum=
+Maximum number of comments to show when visitng issues or pull requests.
+** =consult-gh-args=
+A list of command line arguments to call "gh" program. By default it is set to ='("gh")= but can be modified to point to specific location for the gh program.
 
 ** =consult-gh-search-repos-args=
 A list of command line arguments passed to "gh" command line program to search repositories. By default it is set to ='("search" "repos")= so it searches all repositories. Customizing this varable is useful if you want to add some additional conditions (i.e. command line arguments) permanently fto your repository searches. For example if you want to limit repository searches to a specific user or organization, etc.
@@ -53,8 +64,23 @@ Similar to  =consult-gh-search-repos-args=, but for getting notifications from g
 ** =consult-gh-notifications-show-unread-only=
 A boolean determining whether to hide read notifications or not (show all notifications).
 
+** =consult-gh-browse-url-func=
+The elisp funciton to use for opening links in a browser. By default this is set to =#'browse-url=, which uses external default browser, but can be customized to use other browsers like =eww=.
+** =consult-gh-switch-to-buffer-func=
+The elsip function to use when switching buffers in consult-gh. By default this is set to =#'switch-to-buffer=. This can be customized for example to use a new window instead of switching to buffer in the same window.
+
+** =consult-gh-pop-to-buffer-func=
+The elisp function to use for popping to a buffer. By default this is set to =#'pop-to-buffer=.
+
+
+** =consult-gh-quit-window-func=
+This is the elisp function that gets called when quiting a window. By default it is set to =#'consult-gh-quit-window= which kills the buffer and deletes the window if there is more than one window open.
+
 ** =consult-gh-dashboard-items-functions=
 A list of functions that are used to collect items that should be shown in the dashboard. Customizing this variable is useful if you want to change the items you normally see in the dashboard.
+
+** =consult-gh-prs-show-commtis-in-view=
+Whether to show commit details when viewing a pull request.
 
 ** =consult-gh-large-file-warning-threshold=
 This is the maximum file size, above which =consult-gh= requests a confirmation for previewing, opening or saving the file. Default value is set by emacs built-in =large-file-warning-threshold= variable, but since =consult-gh= is downloading files from the internet, you may want to set this to a smaller value than =large-file-warning-threshold=  depending on your network performance.
@@ -183,3 +209,142 @@ This variable determines if =consult-gh= highlights search terms, code snippets,
 
 ** =consult-gh-default-interactive-command=
 This is the interactive command that is called when using =M-x consult-gh=. In other words, this is a convininet wrapper to call your favorite consult-gh interactive command by =M-x consult-gh=.
+
+** =consult-gh-completion-user-prefix=
+The prefix to use for completion candidates for users.
+
+** =consult-gh-completion-issue-prefix "issue=
+The prefix to use for completion candidates for issues.
+
+** =consult-gh-completion-pullrequest-prefix=
+The prefix to use for completion candidates for pull requests.
+
+** =consult-gh-completion-branch-prefix branch=
+
+** =consult-gh-completion-label-prefix=
+The prefix to use for completion candidates for labels.
+
+** =consult-gh-completion-project-prefix= project
+The prefix to use for completion candidates for projects.
+
+** =consult-gh-completion-milestone-prefix= milestone
+The prefix to use for completion candidates for milestone.
+
+** =consult-gh-completion-max-items=
+maximum number of compleiton candidates to show.
+
+
+** =consult-gh-group-by=
+The field to use to group the results. By default it is set to t, but can be any of:
+  t           Use headers for marginalia info
+  nil         Do not group
+  :user       Group by repository owner
+  :type       Group by candidate's type (e.g. issue, pr, ....)
+  :url        Group by URL
+  :date       Group by the last updated date
+  :visibility Group by visibility (e.g. public or private)
+  symbol    Group by another property of the candidate
+
+
+** =consult-gh-group-repos-by consult-gh-group-by=
+The field to use to group results in repo search.
+
+This is used in consult-gh-search-repos.
+By default it is set to t, but can be any of:
+
+  t           Use headers for marginalia info
+  nil         Do not group
+  :user       Group by repository owner
+  :package    Group by package name
+  :date       Group by the last updated date
+  :visibility Group by visibility (e.g. public or private)
+  symbol      Group by another property of the candidate
+
+
+** =consult-gh-group-issues-by consult-gh-group-by
+The field to use to group results in issue search.
+
+This is used in consult-gh-search-issues.
+By default it is set to t, but can be any of:
+
+  t         Use headers for marginalia info
+  nil       Do not group
+  :repo     Group by repository full name
+  :state    Group by status og issue (i.e. open or closed)
+  :user     Group by repository owner
+  :package  Group by package name
+  :date     Group by the last updated date
+  symbol    Group by another property of the candidate
+
+
+** =consult-gh-group-prs-by=
+The field to use to group results in pull request search.
+
+By default it is set to t, but can be any of:
+
+  t        Use headers for marginalia info
+  nil      Do not group
+  :repo    Group by repository full name
+  :state   Group by status og issue (i.e. open or closed)
+  :user    Group by repository owner
+  :package Group by package name
+  :date    Group by the last updated date
+  symbol   Group by another property of the candidate
+
+
+** =consult-gh-group-files-by=
+The field to use to group results in file search.
+
+By default it is set to t, but can be any of:
+
+  t        Use headers for marginalia info
+  nil      Do not group
+  :repo    Group by repository full name
+  :user    Group by repository owner
+  :package Group by package name
+  :path    Group by the file path
+  symbol   Group by another property of the candidate
+
+
+** =consult-gh-group-code-by= consult-gh-group-by
+The field to use to group results in code search.
+
+By default it is set to t, but can be any of:
+
+  t        Use headers for marginalia info
+  nil      Do not group
+  :repo    Group by repository full name
+  :user    Group by repository owner
+  :package Group by package name
+  :path    Group by the file path
+  symbol   Group by another property of the candidate
+
+** =consult-gh-group-dashboard-by= consult-gh-group-by
+The field to use to group results of dshboard.
+
+By default it is set to t, but can be any of:
+
+  t       Use headers for marginalia info
+  nil     Do not group
+  :repo   Group by repository full name
+  :reason Group by the reason (e.g. mentions)
+  :date   Group by the last updated date
+  :type   Group by candidate's type (e.g. issue, pr, ....)
+  symbol  Group by another property of the candidate
+
+
+
+
+** =consult-gh-group-notifications-by= consult-gh-group-by
+The field to use to group results in notifications
+
+By default it is set to t, but can be any of:
+
+  t       Use headers for marginalia info
+  nil     Do not group
+  :repo   Group by repository full name
+  :reason Group by the reason (e.g. mentions, comment, ...)
+  :date   Group by the last updated date
+  :type   Group by candidate's type (e.g. issue, pr, ....)
+  :state  Group by status of issue (i.e. unread or read)
+  symbol  Group by another property of the candidate
