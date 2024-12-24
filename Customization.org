@@ -246,7 +246,7 @@ The field to use to group the results. By default it is set to t, but can be any
   symbol    Group by another property of the candidate
 
 
-** =consult-gh-group-repos-by consult-gh-group-by=
+** =consult-gh-group-repos-by=
 The field to use to group results in repo search.
 
 This is used in consult-gh-search-repos.
@@ -261,7 +261,7 @@ By default it is set to t, but can be any of:
   symbol      Group by another property of the candidate
 
 
-** =consult-gh-group-issues-by consult-gh-group-by
+** =consult-gh-group-issues-by=
 The field to use to group results in issue search.
 
 This is used in consult-gh-search-issues.
@@ -306,7 +306,7 @@ By default it is set to t, but can be any of:
   symbol   Group by another property of the candidate
 
 
-** =consult-gh-group-code-by= consult-gh-group-by
+** =consult-gh-group-code-by=
 The field to use to group results in code search.
 
 By default it is set to t, but can be any of:
@@ -319,7 +319,7 @@ By default it is set to t, but can be any of:
   :path    Group by the file path
   symbol   Group by another property of the candidate
 
-** =consult-gh-group-dashboard-by= consult-gh-group-by
+** =consult-gh-group-dashboard-by=
 The field to use to group results of dshboard.
 
 By default it is set to t, but can be any of:
@@ -335,7 +335,7 @@ By default it is set to t, but can be any of:
 
 
 
-** =consult-gh-group-notifications-by= consult-gh-group-by
+** =consult-gh-group-notifications-by=
 The field to use to group results in notifications
 
 By default it is set to t, but can be any of:
@@ -348,3 +348,6 @@ By default it is set to t, but can be any of:
   :type   Group by candidate's type (e.g. issue, pr, ....)
   :state  Group by status of issue (i.e. unread or read)
   symbol  Group by another property of the candidate
+
+** =consult-gh-use-search-to-find-name=
+When this is is set to non-nil, consult-gh uses search funcitons to find name of user, repo, ... before runing other interactive commands such as =consult-gh-issue-list=, or =consult-gh-pr-list=, etc. This is useful if you don't remember the full name of the user or repository. Note that the prefix argument (=C-u= by default reverses the behavior). When =consult-gh-use-search-to-find-name= is nil, =C-u= runs the search funciton first, and if =consult-gh-use-search-to-find-name= is t, using =C-u= skips the search function.
