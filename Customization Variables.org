@@ -1,5 +1,6 @@
 
 Here is a list of custom variables you can use:
+
 *** Temporary Directory and Files
 **** =consult-gh-tempdir=
 This is where temporary files are saved. By default, this is set to your system temporary directory (=temporary-file-directory= variable in Emacs). =consult-gh= uses this folder to store temporary files (such as files you are previewing).
@@ -12,50 +13,50 @@ The time (in seconds) for caching the temporary directory.
 
 *** Default Shell Command Arguments
 **** =consult-gh-args=
-A list of command line arguments to call "gh" program. By default it is set to ='("gh")= but can be modified to point to specific location for the gh program.
+A list of command line arguments to call "gh" program. By default, it is set to ='("gh")= but can be modified to point to specific location for the gh program.
 
 **** =consult-gh-search-repos-args=
-A list of command line arguments passed to "gh" command line program to search repositories. By default it is set to ='("search" "repos")= so it searches all repositories. Customizing this varable is useful if you want to add some additional conditions (i.e. command line arguments) permanently fto your repository searches. For example if you want to limit repository searches to a specific user or organization, etc.
+A list of command line arguments passed to "gh" command line program to search repositories. By default, it is set to ='("search" "repos")= so it searches all repositories. Customizing this variable is useful if you want to add some additional conditions (i.e. command line arguments) permanently to your repository searches. For example if you want to limit repository searches to a specific user or organization, etc.
 
 **** =consult-gh-repo-list-args=
-Similar to  =consult-gh-search-repos-args=, but for listing repos. The default is ='("repo" "list")=
+Similar to =consult-gh-search-repos-args=, but for listing repos. The default is ='("repo" "list")=
 
 **** =consult-gh-search-issues-args=
-Similar to  =consult-gh-search-repos-args=, but for searching issues. The default is ='("search" "issues")=
+Similar to =consult-gh-search-repos-args=, but for searching issues. The default is ='("search" "issues")=
 **** =consult-gh-issue-list-args=
-Similar to  =consult-gh-search-issues-args=, but for listing issues. The default is ='("issue" "list")=
+Similar to =consult-gh-search-issues-args=, but for listing issues. The default is ='("issue" "list")=
 
 
 **** =consult-gh-search-prs-args=
-Similar to  =consult-gh-search-prs-args=, but for searching pull requests. The default is ='("search" "prs")=.
+Similar to =consult-gh-search-prs-args=, but for searching pull requests. The default is ='("search" "prs")=.
 
 **** =consult-gh-pr-list-args=
-Similar to  =consult-gh-search-prs-args=, but for listing pull requests. The default is ='("pr" "list")=
+Similar to =consult-gh-search-prs-args=, but for listing pull requests. The default is ='("pr" "list")=
 
 
 **** =consult-gh-search-code-args=
-Similar to  =consult-gh-search-repos-args=, but for searching code. The default is ='("search" "code")=
+Similar to =consult-gh-search-repos-args=, but for searching code. The default is ='("search" "code")=
 
 
 **** =consult-gh-search-issues-args=
-Similar to  =consult-gh-search-repos-args=, but for searching issues.
+Similar to =consult-gh-search-repos-args=, but for searching issues.
 
 **** =consult-gh-notifications-args-func=
-Similar to  =consult-gh-search-repos-args=, but for getting notifications from github cli. Unlike other =consult-gh-*-args= variables, this one is a function that returns the commandline that returns a list of commandline arguments. By default it is set to =consult-gh-notifications-make-args=, which uses a =gh api= call with =--tmeplate= formating switch to get all the relevant information about notifications.
+Similar to =consult-gh-search-repos-args=, but for getting notifications from GitHub CLI. Unlike other =consult-gh-*-args= variables, this one is a function that returns a list of command-line arguments. By default, it is set to =consult-gh-notifications-make-args=, which uses a =gh api= call with =--template= formatting switch to get all the relevant information about notifications.
 
 
-*** Default Functions (for browsing urls, switching windows, ...)
+*** Default Functions (for browsing URLs, switching windows, ...)
 **** =consult-gh-browse-url-func=
-The elisp funciton to use for opening links in a browser. By default this is set to =#'browse-url=, which uses external default browser, but can be customized to use other browsers like =eww=.
+The elisp function to use for opening links in a browser. By default, this is set to =#'browse-url=, which uses external default browser, but can be customized to use other browsers like =eww=.
 
 **** =consult-gh-switch-to-buffer-func=
-The elsip function to use when switching buffers in consult-gh. By default this is set to =#'switch-to-buffer=. This can be customized for example to use a new window instead of switching to buffer in the same window.
+The elsip function to use when switching buffers in consult-gh. By default, this is set to =#'switch-to-buffer=. This can be customized for example to use a new window instead of switching to buffer in the same window.
 
 **** =consult-gh-pop-to-buffer-func=
-The elisp function to use for popping to a buffer. By default this is set to =#'pop-to-buffer=.
+The elisp function to use for popping to a buffer. By default, this is set to =#'pop-to-buffer=.
 
 **** =consult-gh-quit-window-func=
-This is the elisp function that gets called when quiting a window. By default it is set to =#'consult-gh-quit-window= which kills the buffer and deletes the window if there is more than one window open.
+This is the elisp function that gets called when quitting a window. By default, it is set to =#'consult-gh-quit-window= which kills the buffer and deletes the window if there is more than one window open.
 
 *** Settings for Previews
 **** =consult-gh-show-preview=
@@ -84,7 +85,7 @@ Be aware that getting previews is resource heavy since it has to make an API cal
 *** Setting for Searching, Listing, Viewing, and Cloning Repos
 **** =consult-gh-repo-action=
 This variable stores the function that is called when a repository is selected. By default, it is bound to =#'consult-gh--repo-browse-url-action= which opens the homepage of the repository in a browser. You can change it to other provided functions such as =#'consult-gh--repo-view-action= which instead fetches the README of the repository within an Emacs buffer or =#' consult-gh--repo-browse-files-action= which shows the file tree of the repository (after choosing a branch). Other provided built-in actions include =#'consult-gh--repo-clone-action= and =#'consult-gh--repo-fork-action=.
-You can also set this variable to any custom function as long as it follows the patterns of the built-in functions (e.g. input ARGs,...)
+You can also set this variable to any custom function as long as it follows the patterns of the built-in functions (e.g. input ARGs, ...)
 
 **** =consult-gh-repo-preview-major-mode=
 This is the major-mode used to show repository previews. By default, it is set to nil, which uses the major-mode associated with the extension of the README file. But you can set it to ='markdown-mode=, ='gfm-mode=, or ='org-mode= to force showing previews in the mode you like.
@@ -93,7 +94,7 @@ This is the major-mode used to show repository previews. By default, it is set t
 The field to use to group results in repo search.
 
 This is used in consult-gh-search-repos.
-By default it is set to t, but can be any of:
+By default, it is set to t, but can be any of:
 
   - =t=           Use headers for marginalia info
   - =nil=         Do not group
@@ -117,13 +118,13 @@ This is a boolean determining whether =consult-gh= asks for path and directory n
 Note that setting this variable to =nil= along with setting =consult-gh-default-clone-directory= to a directory where you keep all your repositories, allows quick cloning of multiple repositories.
 
 **** =consult-gh-default-clone-directory=
-This variable points to the directory where repositories are cloned by default. In the default settings, this is set to ="~/"= (a.k.a. user's home directory), and the user is asked for confirmation before cloning. Therefore, in the default setting no matter what this variable is, you can still choose the right path to clone each repository, but this means that you have to do this for every each repository you clone. By setting this variable to a default convenient path where you keep all your repositories, for example ="~/code/"= or ="~/projects/"= , you can minimize the effort to navigate to the right path.
+This variable points to the directory where repositories are cloned by default. In the default settings, this is set to ="~/"= (a.k.a. user's home directory), and the user is asked for confirmation before cloning. Therefore, in the default setting no matter what this variable is, you can still choose the right path to clone each repository, but this means that you have to do this for every each repository you clone. By setting this variable to a default convenient path where you keep all your repositories, for example ="~/code/"= or ="~/projects/"=, you can minimize the effort to navigate to the right path.
 Keep in mind that if you do clone multiple repositories at the same time, it would be convenient to have this variable set to the right path, so you don't have to navigate to it for each repository especially if you turn =consult-gh-confirm-before-clone= to nil (see above).
 
 
 *** Setting for Searching, Listing and Viewing Issues, Pull Requests, and Discussions
 **** =consult-gh-issue-action=
-Similar to =consult-gh-repo-action= but for issues. This variable stores the default function that is called, when an issue is selected. By default, it is bound to =#'consult-gh--issue-browse-url-action= which opens the issue page in a browser. Alternatively, you can bind it to =consult-gh--issue-view-action= if you want to see the issue inside an Emacs buffer. Note that this is only for viewing issues and not interacting (adding posts, filing new issues, etc.) with them. This is mainly due to the fact that the =gh= back-end itself is also limited when it comes to managing issues (interactive command line queries are not that useful!). In the future, I may add more features here, but keep in mind that for managing issues (and pull requests), we can use other packages like [[https://github.com/magit/forge][magit/forge]]. In fact, consult-gh now provides support for integration with [[https://github.com/magit/forge][magit/forge]]. You can use it by setting this variable to =#'consult-gh-forge--issue-view-action= provided in in [[./consult-gh-forge.el]] (See below for more information).
+Similar to =consult-gh-repo-action= but for issues. This variable stores the default function that is called, when an issue is selected. By default, it is bound to =#'consult-gh--issue-browse-url-action= which opens the issue page in a browser. Alternatively, you can bind it to =consult-gh--issue-view-action= if you want to see the issue inside an Emacs buffer. Note that this is only for viewing issues and not interacting (adding posts, filing new issues, etc.) with them. This is mainly due to the fact that the =gh= back-end itself is also limited when it comes to managing issues (interactive command line queries are not that useful!). In the future, I may add more features here, but keep in mind that for managing issues (and pull requests), we can use other packages like [[https://github.com/magit/forge][magit/forge]]. In fact, consult-gh now provides support for integration with [[https://github.com/magit/forge][magit/forge]]. You can use it by setting this variable to =#'consult-gh-forge--issue-view-action= provided in [[./consult-gh-forge.el]] (See below for more information).
 
 **** =consult-gh-pr-action=
 Similar to =consult-gh-issue-action= but for pull requests. This variable stores the default function that is called, when a pull request is selected; and by default, it is bound to =#'consult-gh--pr-browse-url-action= which opens the pull request page in a browser. Alternatively, you can bind it to =consult-gh--pr-view-action= if you want to see the issue inside an Emacs buffer. Alternatively, you can use [[https://github.com/magit/forge][magit/forge]] to view pull requests if you use =#'consult-gh-forge--pr-view-action= provided in [[./consult-gh-forge.el]] (See below for more information).
@@ -133,7 +134,7 @@ Similar to =consult-gh-issue-action= and =consult-gh-pr-action= but for discussi
 The field to use to group results in issue search.
 
 This is used in consult-gh-search-issues.
-By default it is set to t, but can be any of:
+By default, it is set to t, but can be any of:
 
   - =t=           Use headers for marginalia info
   - =nil=         Do not group
@@ -147,7 +148,7 @@ By default it is set to t, but can be any of:
 **** =consult-gh-group-prs-by=
 The field to use to group results in pull request search.
 
-By default it is set to t, but can be any of:
+By default, it is set to t, but can be any of:
 
   - =t=           Use headers for marginalia info
   - =nil=         Do not group
@@ -167,7 +168,7 @@ This is the major-mode used to show issue/pr previews. By default, it is set to 
 
 **** =consult-gh-issues-show-comments-in-view=
 Whether to include comments in =consult-gh--issue-view=.
-- If this is set to =nil= comments are not loaded when visiting issues. Instead there will be a placeholder text to show how to load them them on demand (e.g. by calling =M-x consult-gh-issue-view-comments=).
+- If this is set to =nil= comments are not loaded when visiting issues. Instead, there will be a placeholder text to show how to load them on demand (e.g. by calling =M-x consult-gh-issue-view-comments=).
 - If it is set ='all=, all comments are loaded and =consult-gh-code-maxnum= is ignored.
 - If it is set to =t=, comments are shown, but if the number of comments are higher than =consult-gh-code-maxnum=, the user is asked for how to proceed.
 - If it is set to an integer, comments up to that number are loaded, and the rest can be loaded on demand (e.g. by calling =M-x consult-gh-issue-view-comments=).
@@ -176,7 +177,7 @@ By setting this variable, you can balance between speed of viewing issues and se
 
 **** =consult-gh-prs-show-comments-in-view=
 Whether to include comments in =consult-gh--pr-view=.
-- If this is set to =nil= comments are not loaded when visiting issues. Instead there will be a placeholder text to show how to load them them on demand (e.g. by calling =M-x consult-gh-issue-view-comments=).
+- If this is set to =nil= comments are not loaded when visiting issues. Instead, there will be a placeholder text to show how to load them on demand (e.g. by calling =M-x consult-gh-issue-view-comments=).
 - If it is set ='all=, all comments are loaded and =consult-gh-code-maxnum= is ignored.
 - If it is set to =t=, comments are shown, but if the number of comments are higher than =consult-gh-code-maxnum=, the user is asked for how to proceed.
 - If it is set to an integer, comments up to that number are loaded, and the rest can be loaded on demand (e.g. by calling =M-x consult-gh-issue-view-comments=).
@@ -211,17 +212,17 @@ Similar to consult-gh--repo-maxnum, this can be overridden by passing command li
 Similar to consult-gh--issue-maxnum but for pull requests.
 
 **** =consult-gh-comments-maxnum=
-Maximum number of comments to show when visitng issues or pull requests.
+Maximum number of comments to show when visiting issues or pull requests.
 
 *** Settings for Creating Issues or Pull Requests
 **** =consult-gh-pr-create-show-similar-repos=
 This variable controls how a list of repositories are suggested for picked the head repo when creating a pull request.
-- When it is set to =nil=, only the same repo as the base repo is suggsted.
+- When it is set to =nil=, only the same repo as the base repo is suggested.
 - When it is set to ='parent=, only the parent repository of the base repo is suggested.
 - When set to ='forks=, direct forks of the base repo are suggested.
 - When set to ='all=, all parents and forks of the parents of the base repo are suggested.
 
-*In all cases, the user can still pick another repository by chossing "other" and searching for a repository*.
+*In all cases, the user can still pick another repository by choosing "other" and searching for a repository*.
 **** =consult-gh-topic-major-mode=
 This is the major-mode used for editing comments, creating new issues/prs, ... By default, it is set to ='gfm-mode=, but if you prefer to do the editing in =org-mode= format, you can set this variable to ='org-mode=. If you set this to =nil=, it uses =text-mode= instead.
 
@@ -234,7 +235,7 @@ Similar to other action variables above but for code snippets. This variable sto
 **** =consult-gh-group-code-by=
 The field to use to group results in code search.
 
-By default it is set to t, but can be any of:
+By default, it is set to t, but can be any of:
 
   - =t=           Use headers for marginalia info
   - =nil=         Do not group
@@ -253,13 +254,13 @@ Similar to maxnum variables above but for codes (for example search results for 
 A boolean determining whether to hide read notifications or not (show all notifications).
 
 **** =consult-gh-notifications-action=
-Similar to =consult-gh-repo-action= but for notifications. By default it is bound to =consult-gh--notifications-action= which passes notifications to defult actions of issues or prs according to the item type.
+Similar to =consult-gh-repo-action= but for notifications. By default, it is bound to =consult-gh--notifications-action= which passes notifications to default actions of issues or prs according to the item type.
 **** =consult-gh-notifications-group-function=
-The function used for grouping notifications. By default it is set to use =consult-gh--notifications-group-by-date= which groups the notificaitons by their date. But it can be customized to use item types (e.g. issues or pullrequests), or reason for notification (e.g. a mention vs. review-request), etc.
+The function used for grouping notifications. By default, it is set to use =consult-gh--notifications-group-by-date= which groups the notifications by their date. But it can be customized to use item types (e.g. issues or pull requests), or reason for notification (e.g. a mention vs. review-request), etc.
 **** =consult-gh-group-notifications-by=
 The field to use to group results in notifications
 
-By default it is set to t, but can be any of:
+By default, it is set to t, but can be any of:
 
   - =t=           Use headers for marginalia info
   - =nil=         Do not group
@@ -271,13 +272,13 @@ By default it is set to t, but can be any of:
   - =symbol=      Group by another property of the candidate
 *** Settings for Dashboard
 **** =consult-gh-dashboard-items-sources=
-A list of sources that are used to collect items that should be shown in the dashboard. Customizing this variable is useful if you want to change the items you normally see in the dashboard. Each source in this list is a plist that can be passed to =consult--multi=. See =consult-gh--dashboard-assigned-to-user= for an example of a source. Refer to =consult--multi= docstring for more info on defining sources.
+A list of sources that are used to collect items that should be shown in the dashboard. Customizing this variable is useful if you want to change the items you normally see in the dashboard. Each source in this list is a plist that can be passed to =consult--multi=. See =consult-gh--dashboard-assigned-to-user= for an example of a source. Refer to =consult--multi= doc-string for more info on defining sources.
 **** =consult-gh-dashboard-action=
-Similar to =consult-gh-notifications-action= but for items in the dashboard. By default it is bound to =consult-gh--dashboard-action= which passes items to defult actions of issues or prs according to the item type.
+Similar to =consult-gh-notifications-action= but for items in the dashboard. By default, it is bound to =consult-gh--dashboard-action= which passes items to default actions of issues or prs according to the item type.
 **** =consult-gh-group-dashboard-by=
-The field to use to group results of dshboard.
+The field to use to group results of dashboard.
 
-By default it is set to t, but can be any of:
+By default, it is set to t, but can be any of:
 
   - =t=           Use headers for marginalia info
   - =nil=         Do not group
@@ -291,7 +292,7 @@ By default it is set to t, but can be any of:
 Maximum number of dashboard items to show for each source in =consult-gh-dashboard-items-sources= (see below).
 
 **** =consult-gh-dashboard-group-function=
-Similar to =consult-gh-notifications-group-function= but for dashboard items. By default it is set to use =consult-gh--dashboard-group-by-reason= which groups the items in the dashboard by the reason of their relevance (e.g. mentions, review-request, assignment, etc.)
+Similar to =consult-gh-notifications-group-function= but for dashboard items. By default, it is set to use =consult-gh--dashboard-group-by-reason= which groups the items in the dashboard by the reason of their relevance (e.g. mentions, review-request, assignment, etc.)
 
 *** Settings for Searching, Viewing, and Saving Files
 **** =consult-gh-file-action=
@@ -300,7 +301,7 @@ Similar to =consult-gh-repo-action= and =consult-gh-issue-action= but for files.
 **** =consult-gh-group-files-by=
 The field to use to group results in file search.
 
-By default it is set to t, but can be any of:
+By default, it is set to t, but can be any of:
 
   - =t=           Use headers for marginalia info
   - =nil=         Do not group
@@ -312,7 +313,7 @@ By default it is set to t, but can be any of:
   - =symbol=      Group by another property of the candidate
 
 **** =consult-gh-large-file-warning-threshold=
-This is the maximum file size, above which =consult-gh= requests a confirmation for previewing, opening or saving the file. Default value is set by emacs built-in =large-file-warning-threshold= variable, but since =consult-gh= is downloading files from the internet, you may want to set this to a smaller value than =large-file-warning-threshold=  depending on your network performance.
+This is the maximum file size, above which =consult-gh= requests a confirmation for previewing, opening or saving the file. Default value is set by Emacs built-in =large-file-warning-threshold= variable, but since =consult-gh= is downloading files from the internet, you may want to set this to a smaller value than =large-file-warning-threshold= depending on your network performance.
 **** =consult-gh-ask-for-path-before-save=
 This is a boolean determining whether =consult-gh= asks for a path before saving a file (for single files and not cloning entire repositories). By default, it is set to =t=, meaning that =consult-gh= asks the user for the path to save a file. However, if you don't want consult-gh to ask you every time you save a file, you can set this variable to =nil=, in which case =consult-gh= saves files at =consult-gh-default-save-directory= (see below) with the name of the file.
 Note that setting this variable to =nil= along with setting =consult-gh-default-save-directory=, allows quick saving of multiple files (possibly even from different repositories).
@@ -326,7 +327,7 @@ Whether gh should use completion-at-point. This will enable completion for users
 
 
 **** =consult-gh-completion-max-items=
-maximum number of compleiton candidates to show.
+maximum number of completion candidates to show.
 
 **** =consult-gh-completion-user-prefix=
 The prefix to use for completion candidates for users.
@@ -351,7 +352,7 @@ The prefix to use for completion candidates for milestone.
 *** Settings for Forking Repos
 
 **** =consult-gh-confirm-name-before-fork=
-This is a boolean determining whether =consult-gh= asks for a repo  name before forking a repository. By default, it is set to =nil=, meaning that =consult-gh= uses the same repo name when forking.
+This is a boolean determining whether =consult-gh= asks for a repo name before forking a repository. By default, it is set to =nil=, meaning that =consult-gh= uses the same repo name when forking.
 
 
 **** =consult-gh-forks-maxnum=
@@ -366,9 +367,9 @@ recommended to keep this set this to t.*"
 
 
 
-*** Miscellanous
+*** Miscellaneous
 **** =consult-gh-group-by=
-The field to use to group the results. By default it is set to t, but can be any of:
+The field to use to group the results. By default, it is set to t, but can be any of:
   - =t=           Use headers for marginalia info
   - =nil=         Do not group
   - =:user=       Group by repository owner
@@ -379,24 +380,15 @@ The field to use to group the results. By default it is set to t, but can be any
   - =symbol=      Group by another property of the candidate
 
 
-
-
-
-
-
-
-
-
-
 **** =consult-gh-prioritize-local-folder=
 
 This variable defines how =gh= uses the git repo in the local folder to select/guess the repository for commands like =consult-gh-find-file= and =consult-gh-issue-list=, etc. Note that everything is still retrieved from the remote (for example =consult-gh-find-file= would fetch the contents of the repo from remote and not from the local folder) but the local repo name is used instead of querying the user.
 You can set this variable to:
 - =t= would use the local repo name, as the initial value in the minibuffer.
-- =nil= would put the local repo name in the added to the end of the  history list, so it can be quickly accessed by calling =next-history-element= (accessible by default keybinding =M-n=).
+- =nil= would put the local repo name in the added to the end of the history list, so it can be quickly accessed by calling =next-history-element= (accessible by default keybinding =M-n=).
 
 **** =consult-gh-default-orgs-list=
-This is a list of default organizations you want to access frequently. I set this variable to organizations I am part of (a.k.a. to look at my own repositories). Conviniently the function =consult-gh--get-current-orgs= is provided to get a list of organizations of the currently looged in and selected user. But you can also add any other account you want to look at frequently to =consult-gh-default-orgs-list= list. Here is an example of setting the default list to "alphapapa" and "systemcrafters":
+This is a list of default organizations you want to access frequently. I set this variable to organizations I am part of (a.k.a. to look at my own repositories). Conveniently the function =consult-gh--get-current-orgs= is provided to get a list of organizations of the currently logged in and selected user. But you can also add any other account you want to look at frequently to =consult-gh-default-orgs-list= list. Here is an example of setting the default list to "alphapapa" and "systemcrafters":
 
 #+begin_src emacs-lisp
 (setq consult-gh-default-orgs-list '("alphapapa" "systemcrafters"))
@@ -409,17 +401,17 @@ or if you want to append to the list:
 #+end_src
 
 **** =consult-gh-use-search-to-find-name=
-When this is is set to non-nil, consult-gh uses search funcitons to find name of user, repo, ... before runing other interactive commands such as =consult-gh-issue-list=, or =consult-gh-pr-list=, etc. This is useful if you don't remember the full name of the user or repository. Note that the prefix argument (=C-u= by default reverses the behavior). When =consult-gh-use-search-to-find-name= is nil, =C-u= runs the search funciton first, and if =consult-gh-use-search-to-find-name= is t, using =C-u= skips the search function.
+When this is set to non-nil, consult-gh uses search functions to find name of user, repo, ... before running other interactive commands such as =consult-gh-issue-list=, or =consult-gh-pr-list=, etc. This is useful if you don't remember the full name of the user or repository. Note that the prefix argument (=C-u= by default reverses the behavior). When =consult-gh-use-search-to-find-name= is nil, =C-u= runs the search function first, and if =consult-gh-use-search-to-find-name= is t, using =C-u= skips the search function.
 
 **** =consult-gh-favorite-orgs-list=
 A list of favorite organizations. This list is used to add organizations (users) to the end of history list for listing repos in =consult-gh-repo-list=.
 
 **** =consult-gh-highlight-matches=
-This variable determines if =consult-gh= highlights search terms, code snippets, etc. in minibuffer or preview buffers. By default it is set to t.
+This variable determines if =consult-gh= highlights search terms, code snippets, etc. in minibuffer or preview buffers. By default, it is set to t.
 
 **** =consult-gh-default-interactive-command=
-This is the interactive command that is called when using =M-x consult-gh=. In other words, this is a convininet wrapper to call your favorite consult-gh interactive command by =M-x consult-gh=.
+This is the interactive command that is called when using =M-x consult-gh=. In other words, this is a convenient wrapper to call your favorite consult-gh interactive command by =M-x consult-gh=.
 
 **** =consult-gh-use-search-to-find-name=
-This is bollean, controling how =consult-gh-issue-list=, =consult-gh-pr-list=, =consult-gh-find-file=, and other functions that need the name of a full repo behvae. When this is set to =nil=, the default setting, the user has to type in the full name of the repo before getting results. But when set to =t=, =consult-gh-repo-search= is called and the user can search with a keyword and find the full name of the repo. 
+This is boolean, controlling how =consult-gh-issue-list=, =consult-gh-pr-list=, =consult-gh-find-file=, and other functions that need the name of a full repo behave. When this is set to =nil=, the default setting, the user has to type in the full name of the repo before getting results. But when set to =t=, =consult-gh-repo-search= is called and the user can search with a keyword and find the full name of the repo. 
 In both cases, the behavior can reversed by the universal argument =C-u=.
