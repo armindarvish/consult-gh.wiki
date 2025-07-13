@@ -44,6 +44,13 @@ Similar to =consult-gh-search-repos-args=, but for searching issues.
 **** =consult-gh-notifications-args-func=
 Similar to =consult-gh-search-repos-args=, but for getting notifications from GitHub CLI. Unlike other =consult-gh-*-args= variables, this one is a function that returns a list of command-line arguments. By default, it is set to =consult-gh-notifications-make-args=, which uses a =gh api= call with =--template= formatting switch to get all the relevant information about notifications.
 
+**** =consult-gh-workflow-list-args=
+Similar to =consult-gh-search-repos-args=, but for listing workflows from GitHub CLI. The default is ='("workflow" "list" "--json" "\"name,state,id,path\"" "--repo")=
+
+**** =consult-gh-run-list-args=
+Similar to =consult-gh-search-repos-args=, but for listing runs from GitHub CLI. The default is ='("run" "list" "--json" "\"attempt,conclusion,createdAt,databaseId,displayTitle,event,headBranch,headSha,name,number,startedAt,status,updatedAt,url,workflowDatabaseId,workflowName\"" "--repo")=.
+
+
 
 *** Default Functions (for browsing URLs, switching windows, ...)
 **** =consult-gh-browse-url-func=
@@ -248,6 +255,53 @@ By default, it is set to t, but can be any of:
 
 **** =consult-gh-code-maxnum=
 Similar to maxnum variables above but for codes (for example search results for code i.e. =gh search code=).
+
+*** Settings for Listing or Viewing GitHub Actions (a.k.a. Workflows and/or Runs)
+
+**** =consult-gh-workflow-action=
+Similar to other action variables above. This variable stores the default function that is called, when a workflow (search results from =gh workflow list=) is selected. By default, it is bound to =#'consult-gh--workflow-view-action= which shows the workflow details (recent runs and YAML contetn) in an Emacs buffer. Alternatively, you can bind it to =consult-gh--workflow-browse-url-action= if you want to see the workflow in a browser. You can also set this to other custom funcitons you define.
+
+**** =consult-gh-run-action=
+Similar to other action variables above. This variable stores the default function that is called, when a run (search results from =gh run list=) is selected. By default, it is bound to =#'consult-gh--run-view-action= which shows the run details in an Emacs buffer. Alternatively, you can bind it to =consult-gh--run-browse-url-action= if you want to see the run details in a browser. You can also set this to other custom funcitons you define.
+
+**** =consult-gh-group-workflows-by=
+The field to use to group results when listing workflows.
+
+By default, it is set to t, but can be any of:
+
+  - =t=        Use headers for marginalia info
+  - =nil=      Do not group
+  - =repo=     Group by repository full name
+  - =state=    Group by status of workflow (i.e. enabled, diabled)
+  - =user=     Group by repository owner
+  - =package=  Group by package name
+  - =symbol=   Group by another property of the candidate
+
+**** =consult-gh-group-runs-by=
+The field to use to group results when listing workflows.
+
+By default, it is set to t, but can be any of:
+
+  - =t=        Use headers for marginalia info
+  - =nil=      Do not group
+  - =repo=     Group by repository full name
+  - =state=    Group by status of run (i.e. completed, in_progress,...)
+  - =user=     Group by repository owner
+  - =package=  Group by package name
+  - =symbol=   Group by another property of the candidate
+
+**** =consult-gh-workflow-maxnum=
+Maximum number of workflows to show when listing workflows.
+
+**** =consult-gh-run-maxnum=
+Maximum number of runs to show when listing runs.
+
+**** =consult-gh-workflow-show-all=
+Whether to show inactive workflows or not when listing workflows. When this is non-nil, =--all= switch is turned on in the command line (e.g., =gh workflow list --all=)
+
+**** =consult-gh-run-show-all=
+Whether to show runs of inactive workflows when listing runs with =consult-gh-run-list=. When non-nil =--all= switch is turned on in the command line (e.g. =gh run list --all=).
+
 
 *** Settings for Notifications
 **** =consult-gh-notifications-show-unread-only=
