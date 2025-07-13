@@ -136,11 +136,11 @@ Keep in mind that if you do clone multiple repositories at the same time, it wou
 
 *** Setting for Searching, Listing and Viewing Issues, Pull Requests, and Discussions
 **** =consult-gh-issue-action=
-Similar to =consult-gh-repo-action= but for issues. This variable stores the default function that is called, when an issue is selected. By default, it is bound to =consult-gh--issue-view-action=, which shows the issue details inside and Emacs buffer. Alternatively, you can use =#'consult-gh--issue-browse-url-action= to open the issue page in a browser. Alternatively, you can use [[https://github.com/magit/forge][magit/forge]] to view the issue if you use =#'consult-gh-forge--issue-view-action= provided in [[./consult-gh-forge.el]] (See below for more information).
+Similar to =consult-gh-repo-action= but for issues. This variable stores the default function that is called, when an issue is selected. By default, it is bound to =consult-gh--issue-view-action=, which shows the issue details inside and Emacs buffer. Alternatively, you can use =#'consult-gh--issue-browse-url-action= to open the issue page in a browser. Alternatively, you can use [[https://github.com/magit/forge][magit/forge]] to view the issue if you use =#'consult-gh-forge--issue-view-action= provided in [[./consult-gh-forge.el]] (See [[https://github.com/armindarvish/consult-gh][repo's README]] for more information).
 
 
 **** =consult-gh-pr-action=
-Similar to =consult-gh-issue-action= but for pull requests. This variable stores the default function that is called, when a pull request is selected; and by default, it is bound to =#'consult-gh--pr-view-action=, which shows the pull request details in an Emacs buffer. Alternatively, you can set this to =consult-gh--pr-browse-url-action= if you want to see the pull reqquests in the browser. Alternatively, you can use [[https://github.com/magit/forge][magit/forge]] to view pull requests if you use =#'consult-gh-forge--pr-view-action= provided in [[./consult-gh-forge.el]] (See below for more information).
+Similar to =consult-gh-issue-action= but for pull requests. This variable stores the default function that is called, when a pull request is selected; and by default, it is bound to =#'consult-gh--pr-view-action=, which shows the pull request details in an Emacs buffer. Alternatively, you can set this to =consult-gh--pr-browse-url-action= if you want to see the pull reqquests in the browser. Alternatively, you can use [[https://github.com/magit/forge][magit/forge]] to view pull requests if you use =#'consult-gh-forge--pr-view-action= provided in [[./consult-gh-forge.el]] (See [[https://github.com/armindarvish/consult-gh][repo's README]] for more information).
 
 **** =consult-gh-discussion-action=
 Similar to =consult-gh-issue-action= and =consult-gh-pr-action= but for discussion topics.
@@ -352,7 +352,7 @@ By default, it is set to t, but can be any of:
   - =:visibility= Group by visibility (e.g. public or private)
   - =symbol=      Group by another property of the candidate
 **** =consult-gh-dashboard-maxnum=
-Maximum number of dashboard items to show for each source in =consult-gh-dashboard-items-sources= (see below).
+Maximum number of dashboard items to show for each source in =consult-gh-dashboard-items-sources= (see above).
 
 **** =consult-gh-dashboard-group-function=
 Similar to =consult-gh-notifications-group-function= but for dashboard items. By default, it is set to use =consult-gh--dashboard-group-by-reason= which groups the items in the dashboard by the reason of their relevance (e.g. mentions, review-request, assignment, etc.)
