@@ -91,8 +91,13 @@ Be aware that getting previews is resource heavy since it has to make an API cal
 
 *** Setting for Searching, Listing, Viewing, and Cloning Repos
 **** =consult-gh-repo-action=
-This variable stores the function that is called when a repository is selected. By default, it is bound to =#'consult-gh--repo-browse-url-action= which opens the homepage of the repository in a browser. You can change it to other provided functions such as =#'consult-gh--repo-view-action= which instead fetches the README of the repository within an Emacs buffer or =#' consult-gh--repo-browse-files-action= which shows the file tree of the repository (after choosing a branch). Other provided built-in actions include =#'consult-gh--repo-clone-action= and =#'consult-gh--repo-fork-action=.
-You can also set this variable to any custom function as long as it follows the patterns of the built-in functions (e.g. input ARGs, ...)
+This variable stores the function that is called when a repository is selected. By default, it is bound to =#'consult-gh--repo-view-action=, which shows the README of the repository within an Emacs buffer. Alternatviely, you can set this to:
+- =#'consult-gh--repo-browse-url-action= which opens the homepage of the repository in a browser.
+- =#'consult-gh--repo-browse-files-action= which shows the file tree of the repository (after choosing a branch).
+- =#'consult-gh--repo-clone-action= for cloning repo
+- =#'consult-gh--repo-fork-action= for forking repo
+
+You can also set this variable to any custom function as long as it follows the patterns of the built-in functions (e.g. exactly one input ARG, which a propertized text)
 
 **** =consult-gh-repo-preview-major-mode=
 This is the major-mode used to show repository previews. By default, it is set to nil, which uses the major-mode associated with the extension of the README file. But you can set it to ='markdown-mode=, ='gfm-mode=, or ='org-mode= to force showing previews in the mode you like.
@@ -131,12 +136,15 @@ Keep in mind that if you do clone multiple repositories at the same time, it wou
 
 *** Setting for Searching, Listing and Viewing Issues, Pull Requests, and Discussions
 **** =consult-gh-issue-action=
-Similar to =consult-gh-repo-action= but for issues. This variable stores the default function that is called, when an issue is selected. By default, it is bound to =#'consult-gh--issue-browse-url-action= which opens the issue page in a browser. Alternatively, you can bind it to =consult-gh--issue-view-action= if you want to see the issue inside an Emacs buffer. Note that this is only for viewing issues and not interacting (adding posts, filing new issues, etc.) with them. This is mainly due to the fact that the =gh= back-end itself is also limited when it comes to managing issues (interactive command line queries are not that useful!). In the future, I may add more features here, but keep in mind that for managing issues (and pull requests), we can use other packages like [[https://github.com/magit/forge][magit/forge]]. In fact, consult-gh now provides support for integration with [[https://github.com/magit/forge][magit/forge]]. You can use it by setting this variable to =#'consult-gh-forge--issue-view-action= provided in [[./consult-gh-forge.el]] (See below for more information).
+Similar to =consult-gh-repo-action= but for issues. This variable stores the default function that is called, when an issue is selected. By default, it is bound to =consult-gh--issue-view-action=, which shows the issue details inside and Emacs buffer. Alternatively, you can use =#'consult-gh--issue-browse-url-action= to open the issue page in a browser. Alternatively, you can use [[https://github.com/magit/forge][magit/forge]] to view the issue if you use =#'consult-gh-forge--issue-view-action= provided in [[./consult-gh-forge.el]] (See below for more information).
+
 
 **** =consult-gh-pr-action=
-Similar to =consult-gh-issue-action= but for pull requests. This variable stores the default function that is called, when a pull request is selected; and by default, it is bound to =#'consult-gh--pr-browse-url-action= which opens the pull request page in a browser. Alternatively, you can bind it to =consult-gh--pr-view-action= if you want to see the issue inside an Emacs buffer. Alternatively, you can use [[https://github.com/magit/forge][magit/forge]] to view pull requests if you use =#'consult-gh-forge--pr-view-action= provided in [[./consult-gh-forge.el]] (See below for more information).
+Similar to =consult-gh-issue-action= but for pull requests. This variable stores the default function that is called, when a pull request is selected; and by default, it is bound to =#'consult-gh--pr-view-action=, which shows the pull request details in an Emacs buffer. Alternatively, you can set this to =consult-gh--pr-browse-url-action= if you want to see the pull reqquests in the browser. Alternatively, you can use [[https://github.com/magit/forge][magit/forge]] to view pull requests if you use =#'consult-gh-forge--pr-view-action= provided in [[./consult-gh-forge.el]] (See below for more information).
+
 **** =consult-gh-discussion-action=
 Similar to =consult-gh-issue-action= and =consult-gh-pr-action= but for discussion topics.
+
 **** =consult-gh-group-issues-by=
 The field to use to group results in issue search.
 
@@ -238,7 +246,8 @@ This is the major-mode used for editing comments, creating new issues/prs, ... B
 #+end_src
 *** Settings for Searching Codes
 **** =consult-gh-code-action=
-Similar to other action variables above but for code snippets. This variable stores the default function that is called, when a code (search results from =gh search code=) is selected. By default, it is bound to =#'consult-gh--code-browse-url-action= which opens the URL for the file containing the code snippet in a browser. Alternatively, you can bind it to =consult-gh--code-view-action= if you want to see the file inside an Emacs buffer. Note that when you open the file in an Emacs buffer, consult-gh tries to put the cursor around the relevant code snippet in the file and highlights the snippet as well. (See below for screenshots and examples).
+Similar to other action variables above but for code snippets. This variable stores the default function that is called, when a code (search results from =gh search code=) is selected. By default, it is bound to =#'consult-gh--code-view-action=, which shows the file contatining the code snippet in an Emacs buffer. Alternatively, you can bind it to =#'consult-gh--code-browse-url-action= to see the code in a browser.
+Note that when you open the file in an Emacs buffer, consult-gh tries to put the cursor around the relevant code snippet in the file and highlights the snippet as well. (See the [[https://www.github/armindarvish/consult-gh][repo's README]] for screenshots and examples).
 **** =consult-gh-group-code-by=
 The field to use to group results in code search.
 
@@ -350,7 +359,9 @@ Similar to =consult-gh-notifications-group-function= but for dashboard items. By
 
 *** Settings for Searching, Viewing, and Saving Files
 **** =consult-gh-file-action=
-Similar to =consult-gh-repo-action= and =consult-gh-issue-action= but for files. This variable stores the default function that is called, when a file is selected. By default, it is bound to =#' consult-gh--files-browse-url-action= which opens the file page in a browser. Alternatively, you can bind it to other provided action functions for files such as =consult-gh--files-view-action= which opens the file in an Emacs buffer (in the right major mode as well) or =consult-gh--files-save-file-action= which allows you to save a file without cloning the entire repository. If you select multiple files, using [[*=consult-gh-crm-separator=][=consult-gh-crm-separator=]], you can even save multiple files possibly from different repositories.
+Similar to =consult-gh-repo-action= and =consult-gh-issue-action= but for files. This variable stores the default function that is called, when a file is selected. By default, it is bound to =#'consult-gh--files-view-action= which opens a file in an Emacs buffer with the right major-mode. Alternatively, you can bind it to:
+- =#'consult-gh--files-browse-url-action= which opens the file page in a browser.
+- =#'consult-gh--files-save-file-action= which allows you to save a file without cloning the entire repository. You can also use emabrk actions with =emabrk-all= to save multiple files.
 
 **** =consult-gh-group-files-by=
 The field to use to group results in file search.
