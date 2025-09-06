@@ -38,8 +38,8 @@ Similar to =consult-gh-search-prs-args=, but for listing pull requests. The defa
 Similar to =consult-gh-search-repos-args=, but for searching code. The default is ='("search" "code")=
 
 
-**** =consult-gh-search-issues-args=
-Similar to =consult-gh-search-repos-args=, but for searching issues.
+**** =consult-gh-search-commits-args=
+Similar to =consult-gh-search-repos-args=, but for searching commits. The default is ='("search" "commits")=
 
 **** =consult-gh-notifications-args-func=
 Similar to =consult-gh-search-repos-args=, but for getting notifications from GitHub CLI. Unlike other =consult-gh-*-args= variables, this one is a function that returns a list of command-line arguments. By default, it is set to =consult-gh-notifications-make-args=, which uses a =gh api= call with =--template= formatting switch to get all the relevant information about notifications.
@@ -49,6 +49,7 @@ Similar to =consult-gh-search-repos-args=, but for listing workflows from GitHub
 
 **** =consult-gh-run-list-args=
 Similar to =consult-gh-search-repos-args=, but for listing runs from GitHub CLI. The default is ='("run" "list" "--json" "\"attempt,conclusion,createdAt,databaseId,displayTitle,event,headBranch,headSha,name,number,startedAt,status,updatedAt,url,workflowDatabaseId,workflowName\"" "--repo")=.
+
 
 
 
@@ -244,6 +245,95 @@ This is the major-mode used for editing comments, creating new issues/prs, ... B
 #+begin_src emacs-lisp
 (setq consult-gh-topic-major-mode 'org-mode)
 #+end_src
+*** Settings for Searching, Viewing, and Saving Files
+**** =consult-gh-file-action=
+Similar to =consult-gh-repo-action= and =consult-gh-issue-action= but for files. This variable stores the default function that is called, when a file is selected. By default, it is bound to =#'consult-gh--files-view-action= which opens a file in an Emacs buffer with the right major-mode. Alternatively, you can bind it to:
+- =#'consult-gh--files-browse-url-action= which opens the file page in a browser.
+- =#'consult-gh--files-save-file-action= which allows you to save a file without cloning the entire repository. You can also use emabrk actions with =emabrk-all= to save multiple files.
+
+**** =consult-gh-group-files-by=
+The field to use to group results in file search.
+
+By default, it is set to t, but can be any of:
+
+  - =t=           Use headers for marginalia info
+  - =nil=         Do not group
+  - =:user=       Group by repository owner
+  - =:type=       Group by candidate's type (e.g. issue, pr, ....)
+  - =:url=        Group by URL
+  - =:date=       Group by the last updated date
+  - =:visibility= Group by visibility (e.g. public or private)
+  - =symbol=      Group by another property of the candidate
+
+**** =consult-gh-large-file-warning-threshold=
+This is the maximum file size, above which =consult-gh= requests a confirmation for previewing, opening or saving the file. Default value is set by Emacs built-in =large-file-warning-threshold= variable, but since =consult-gh= is downloading files from the internet, you may want to set this to a smaller value than =large-file-warning-threshold= depending on your network performance.
+**** =consult-gh-ask-for-path-before-save=
+This is a boolean determining whether =consult-gh= asks for a path before saving a file (for single files and not cloning entire repositories). By default, it is set to =t=, meaning that =consult-gh= asks the user for the path to save a file. However, if you don't want consult-gh to ask you every time you save a file, you can set this variable to =nil=, in which case =consult-gh= saves files at =consult-gh-default-save-directory= (see below) with the name of the file.
+Note that setting this variable to =nil= along with setting =consult-gh-default-save-directory=, allows quick saving of multiple files (possibly even from different repositories).
+
+**** =consult-gh-default-save-directory=
+This variable stores the default path where files are saved and by default is set to =~/Downloads=. Keep in mind that This is used for saving individual files and not for cloning entire repositories, which uses =consult-gh-default-clone-directory= (see above).
+
+
+*** Settings for Browsing Files in a Dired-Like Buffer (a.k. a. consult-gh-dired)
+
+**** =consult-gh-files-use-dired-like-mode=
+Whether to use =consult-gh-dired= to open directories or not. When this is set to non-nil, =consult-gh-find-file= lists directories as well as files and opens directories with =cosnutl-gh-dired=.
+When this is nil, =consult-gh-find-file= does not list directories at all.
+
+**** =consult-gh-files-reuse-dired-like-buffer=
+When this is non-nil, selecting a directory in =consult-gh-dired-mode= opens that directory in the smae buffer, otherwise it is opened in a new buffer.
+
+
+**** =consult-gh-dired-dir-face=
+Face used for directories in =consult-gh-dired=.
+
+**** =consult-gh-dired-file-face=
+Face used for files in =consult-gh-dired=.
+
+**** =consult-gh-dired-symlink-face=
+Face used for symlinks in =consult-gh-dired=.
+
+**** =consult-gh-dired-commit-face=
+Face used for commits (e.g., cubmodules) in =consult-gh-dired=.
+
+**** =consult-gh-dired-dir-icon=
+icon used in =cosnult-gh-dired= for directories.
+
+**** =consult-gh-dired-file-icon=
+icon used in =cosnult-gh-dired= for files.
+
+**** =consult-gh-dired-symlink-icon=
+icon used in =cosnult-gh-dired= for symlinks.
+
+**** =consult-gh-dired-commit-icon=
+icon used in =cosnult-gh-dired= for commits (e.g., submodules).
+
+*** Settings for Searching, Viewing or Browsing Commits
+
+**** =consult-gh-commit-action=
+This variable stores the function that is called when a commits is selected. By default, it is bound to =#'consult-gh--commits-view-action=, which shows the details of the commit. Alternatviely, you can set this to:
+- =#'consult-gh--commits-browse-url-action= which opens the commit's details web page.
+
+You can also set this variable to any custom function as long as it follows the patterns of the built-in functions (e.g. exactly one input ARG, which a propertized text)
+
+**** =consult-gh-commit-maxnum=
+This is the limit passed to =gh= as =--limit= argument to =gh sarch commits= command and defines the number of commits shown when listing or searching for commits. By default, it is set to 30 following the default values of =gh= itself, but it can be customized by the user to see more or fewer results.
+
+Similar to consult-gh--repo-maxnum, this can be overridden by passing command line arguments directly in the minibuffer (e.g. adding =-- -L 100= in the minibuffer entry).
+
+**** =consult-gh-group-commit-by=
+The field to use to group results in commit search.
+
+This is used in consult-gh-search-commits.
+By default, it is set to t, but can be any of:
+
+  - =t=        Use headers for marginalia info
+  - =nil=      Do not group
+  - =symbol=   Group by another property of the candidate
+
+
+
 *** Settings for Searching Codes
 **** =consult-gh-code-action=
 Similar to other action variables above but for code snippets. This variable stores the default function that is called, when a code (search results from =gh search code=) is selected. By default, it is bound to =#'consult-gh--code-view-action=, which shows the file contatining the code snippet in an Emacs buffer. Alternatively, you can bind it to =#'consult-gh--code-browse-url-action= to see the code in a browser.
@@ -357,35 +447,6 @@ Maximum number of dashboard items to show for each source in =consult-gh-dashboa
 **** =consult-gh-dashboard-group-function=
 Similar to =consult-gh-notifications-group-function= but for dashboard items. By default, it is set to use =consult-gh--dashboard-group-by-reason= which groups the items in the dashboard by the reason of their relevance (e.g. mentions, review-request, assignment, etc.)
 
-*** Settings for Searching, Viewing, and Saving Files
-**** =consult-gh-file-action=
-Similar to =consult-gh-repo-action= and =consult-gh-issue-action= but for files. This variable stores the default function that is called, when a file is selected. By default, it is bound to =#'consult-gh--files-view-action= which opens a file in an Emacs buffer with the right major-mode. Alternatively, you can bind it to:
-- =#'consult-gh--files-browse-url-action= which opens the file page in a browser.
-- =#'consult-gh--files-save-file-action= which allows you to save a file without cloning the entire repository. You can also use emabrk actions with =emabrk-all= to save multiple files.
-
-**** =consult-gh-group-files-by=
-The field to use to group results in file search.
-
-By default, it is set to t, but can be any of:
-
-  - =t=           Use headers for marginalia info
-  - =nil=         Do not group
-  - =:user=       Group by repository owner
-  - =:type=       Group by candidate's type (e.g. issue, pr, ....)
-  - =:url=        Group by URL
-  - =:date=       Group by the last updated date
-  - =:visibility= Group by visibility (e.g. public or private)
-  - =symbol=      Group by another property of the candidate
-
-**** =consult-gh-large-file-warning-threshold=
-This is the maximum file size, above which =consult-gh= requests a confirmation for previewing, opening or saving the file. Default value is set by Emacs built-in =large-file-warning-threshold= variable, but since =consult-gh= is downloading files from the internet, you may want to set this to a smaller value than =large-file-warning-threshold= depending on your network performance.
-**** =consult-gh-ask-for-path-before-save=
-This is a boolean determining whether =consult-gh= asks for a path before saving a file (for single files and not cloning entire repositories). By default, it is set to =t=, meaning that =consult-gh= asks the user for the path to save a file. However, if you don't want consult-gh to ask you every time you save a file, you can set this variable to =nil=, in which case =consult-gh= saves files at =consult-gh-default-save-directory= (see below) with the name of the file.
-Note that setting this variable to =nil= along with setting =consult-gh-default-save-directory=, allows quick saving of multiple files (possibly even from different repositories).
-
-**** =consult-gh-default-save-directory=
-This variable stores the default path where files are saved and by default is set to =~/Downloads=. Keep in mind that This is used for saving individual files and not for cloning entire repositories, which uses =consult-gh-default-clone-directory= (see above).
-
 *** Settings for Completion Functions (for example when composing comments)
 **** =consult-gh-topic-use-capf=
 Whether gh should use completion-at-point. This will enable completion for users with the prefix "@" and for issue/prs with the prefix "#" for example when commenting on issue/prs.
@@ -431,6 +492,40 @@ This is a boolean determining whether =consult-gh= asks for confirmation before 
 recommended to keep this set this to t.*"
 
 
+*** Settings for icons
+
+**** =consult-gh-repo-icon=
+icon for repo items. Used in =consult-gh-nred-icons-mode=.
+
+**** =consult-gh-star-icon=
+icon for repo stars. Used for repo tooltips.
+
+**** =consult-gh-user-icon=
+icon for users. Used in completion functions for example when completing *"@"* in an issue comment.
+
+**** =consult-gh-issue-icon=
+icon for issues. Used in completion functions for example when completing *"#"* in comments.
+
+**** =consult-gh-pr-icon=
+icon for pull requests. Used in completion functions for example when completing *"#"* in comments.
+
+**** =consult-gh-branch-icon=
+icon for branches. Used in completion functions for example when selecting a reference.
+
+**** =consult-gh-label-icon=
+icon for labels. Used in completion functions for example to complete *"lables: "* when creating an issue or a pull request.
+
+**** =consult-gh-project-icon=
+icon for projects. Used in completion functions for example to complete *"projects: "* when creating an issue or a pull request.
+
+**** =consult-gh-milestone-icon=
+icon for milestones. Used in completion functions for example to complete *"milestone: "* when creating an issue or a pull request.
+
+**** =consult-gh-tag-icon=
+icon for tags. Used in completion functions for example to complete *"tag: "* when creating a release.
+
+**** =consult-gh-topic-icon=
+icon for repo topics. Used in completion functions for example to complete *"topics: "* when editing a repo's settings.
 
 *** Miscellaneous
 **** =consult-gh-group-by=
@@ -450,7 +545,7 @@ The field to use to group the results. By default, it is set to t, but can be an
 This variable defines how =gh= uses the git repo in the local folder to select/guess the repository for commands like =consult-gh-find-file= and =consult-gh-issue-list=, etc. Note that everything is still retrieved from the remote (for example =consult-gh-find-file= would fetch the contents of the repo from remote and not from the local folder) but the local repo name is used instead of querying the user.
 You can set this variable to:
 - =t= would use the local repo name, as the initial value in the minibuffer.
-- =nil= would put the local repo name in the added to the end of the history list, so it can be quickly accessed by calling =next-history-element= (accessible by default keybinding =M-n=).
+- =nil= would add the local repo name to the end of the history list, so it can be quickly accessed by calling =next-history-element= (accessible by default keybinding =M-n=).
 
 **** =consult-gh-default-orgs-list=
 This is a list of default organizations you want to access frequently. I set this variable to organizations I am part of (a.k.a. to look at my own repositories). Conveniently the function =consult-gh--get-current-orgs= is provided to get a list of organizations of the currently logged in and selected user. But you can also add any other account you want to look at frequently to =consult-gh-default-orgs-list= list. Here is an example of setting the default list to "alphapapa" and "systemcrafters":
@@ -480,3 +575,6 @@ This is the interactive command that is called when using =M-x consult-gh=. In o
 **** =consult-gh-use-search-to-find-name=
 This is boolean, controlling how =consult-gh-issue-list=, =consult-gh-pr-list=, =consult-gh-find-file=, and other functions that need the name of a full repo behave. When this is set to =nil=, the default setting, the user has to type in the full name of the repo before getting results. But when set to =t=, =consult-gh-repo-search= is called and the user can search with a keyword and find the full name of the repo. 
 In both cases, the behavior can reversed by the universal argument =C-u=.
+
+**** =consult-gh-commit-message-ignore-char=
+The character that is used to mark comments in a commit message. By default this is set to =#= charcter.
